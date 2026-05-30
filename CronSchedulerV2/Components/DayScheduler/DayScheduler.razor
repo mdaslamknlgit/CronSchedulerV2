@@ -1,130 +1,136 @@
-﻿<h4>Day Configuration</h4>
+﻿<div class="day-scheduler">
 
-<div>
+    <div class="mode-selector">
 
-    <input type="radio"
-           name="DayMode"
-           checked="@IsEveryMode"
-           @onchange="SetEveryMode" />
+        <label>
+            <input type="radio"
+                   checked="@IsEveryMode"
+                   @onclick="SetEveryMode" />
+            Every Day
+        </label>
 
-    <label>Every Day</label>
+        <label>
+            <input type="radio"
+                   checked="@IsIntervalMode"
+                   @onclick="SetIntervalMode" />
+            Every N Days
+        </label>
 
-</div>
+        @if (IsIntervalMode)
+        {
+            <input type="number"
+                   min="1"
+                   value="@Interval"
+                   @onchange="IntervalChanged"
+                   class="interval-input" />
+        }
 
-<div style="margin-top:10px;">
+        <label>
+            <input type="radio"
+                   checked="@IsMonthDaysMode"
+                   @onclick="SetMonthDaysMode" />
+            Specific Days Of Month
+        </label>
 
-    <input type="radio"
-           name="DayMode"
-           checked="@IsIntervalMode"
-           @onchange="SetIntervalMode" />
+        @if (IsMonthDaysMode)
+        {
+            <div class="day-grid">
 
-    <label>Every N Days</label>
+                @for (int day = 1; day <= 31; day++)
+                {
+                    int currentDay = day;
 
-    <input type="number"
-           min="1"
-           value="@Interval"
-           @oninput="IntervalChanged" />
+                    <button type="button"
+                            class="@(SelectedDaysOfMonth.Contains(currentDay)
+                                                            ? "day-button-selected"
+                                                            : "day-button")"
+                    @onclick="() => ToggleDayOfMonth(currentDay)">
+                @currentDay.ToString("00")
+            </button>
+                        }
 
-</div>
+            </div>
+        }
 
-<div style="margin-top:10px;">
+        <label>
+            <input type="radio"
+                   checked="@IsWeekDaysMode"
+                   @onclick="SetWeekDaysMode" />
+            Specific Days Of Week
+        </label>
 
-    <input type="radio"
-           name="DayMode"
-           checked="@IsMonthDaysMode"
-           @onchange="SetMonthDaysMode" />
+        @if (IsWeekDaysMode)
+        {
+            <div class="weekday-grid">
 
-    <label>Specific Days Of Month</label>
+                @foreach (string weekDay in new[] { "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT" })
+                {
+                    <button type="button"
+                            class="@(SelectedDaysOfWeek.Contains(weekDay)
+                                                            ? "day-button-selected"
+                                                            : "day-button")"
+                    @onclick='() => ToggleWeekDay(weekDay)'>
 
-</div>
+                        @weekDay
 
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                    </button>
+                        }
 
-    @for (int day = 1; day <= 31; day++)
-    {
-        int currentDay = day;
+            </div>
+        }
 
-        <button type="button"
-                @onclick="() => ToggleDayOfMonth(currentDay)">
-            @currentDay
-        </button>
-    }
-
-</div>
-
-<div style="margin-top:15px;">
-
-    <input type="radio"
-           name="DayMode"
-           checked="@IsWeekDaysMode"
-           @onchange="SetWeekDaysMode" />
-
-    <label>Specific Days Of Week</label>
-
-</div>
-
-<div style="display:flex;gap:10px;margin-top:10px;">
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("SUN")'>
-        SUN
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("MON")'>
-        MON
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("TUE")'>
-        TUE
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("WED")'>
-        WED
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("THU")'>
-        THU
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("FRI")'>
-        FRI
-    </button>
-
-    <button type="button"
-            @onclick='() => ToggleWeekDay("SAT")'>
-        SAT
-    </button>
-
-</div>
-
-<div style="margin-top:20px;">
-
-    <strong>Day Expression:</strong>
-
-    <div>
-        @DayExpression
     </div>
 
 </div>
-
 <style>
+    .day-scheduler {
+        padding: 20px;
+    }
+
+    .mode-selector {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .interval-input {
+        width: 120px;
+        height: 38px;
+        padding: 6px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+    }
+
+    .day-grid {
+        display: grid;
+        grid-template-columns: repeat(16, 60px);
+        gap: 8px;
+        margin-left: 25px;
+    }
+
+    .weekday-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-left: 25px;
+    }
+
     .day-button {
-        width: 45px;
-        height: 35px;
-        border: 1px solid #ccc;
+        width: 60px;
+        height: 40px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
         background: white;
+        cursor: pointer;
     }
 
     .day-button-selected {
-        width: 45px;
-        height: 35px;
+        width: 60px;
+        height: 40px;
         border: 1px solid #0d6efd;
+        border-radius: 6px;
         background: #0d6efd;
         color: white;
+        cursor: pointer;
     }
 </style>
