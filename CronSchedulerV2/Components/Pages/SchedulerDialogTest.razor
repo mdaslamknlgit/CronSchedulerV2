@@ -1,0 +1,38 @@
+﻿@page "/scheduler-dialog-test"
+@using CronSchedulerV2.Components.SchedulerDialog
+
+<h3>Scheduler Dialog Test</h3>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Cron Expression</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in SchedulerItems)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.CronExpression</td>
+                <td>
+                    <button @onclick="() => OpenScheduler(item)">
+                        Schedule
+                    </button>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<SchedulerDialog IsVisible="@IsSchedulerVisible"
+                 IsVisibleChanged="@(value => IsSchedulerVisible = value)"
+                 CronExpression="@SelectedCronExpression"
+                 OnSave="@SaveCronExpression" />

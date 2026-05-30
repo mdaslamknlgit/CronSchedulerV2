@@ -1,0 +1,73 @@
+﻿@if (IsVisible)
+{
+    <div class="scheduler-dialog-overlay">
+
+        <div class="scheduler-dialog">
+
+            <div class="scheduler-dialog-header">
+
+                <h3>Cron Scheduler</h3>
+
+            </div>
+
+            <div class="scheduler-dialog-body">
+
+                <Scheduler CronExpression="@CronExpression" />
+
+            </div>
+
+            <div class="scheduler-dialog-footer">
+
+                <button @onclick="Cancel">
+                    Cancel
+                </button>
+
+                <button @onclick="Save">
+                    OK
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+<style>
+
+    .scheduler-dialog-overlay
+    {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+    }
+
+    .scheduler-dialog
+    {
+        width: 1200px;
+        max-width: 95vw;
+        max-height: 90vh;
+        overflow: auto;
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+    }
+
+    .scheduler-dialog-header
+    {
+        margin-bottom: 15px;
+    }
+
+    .scheduler-dialog-footer
+    {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+</style>

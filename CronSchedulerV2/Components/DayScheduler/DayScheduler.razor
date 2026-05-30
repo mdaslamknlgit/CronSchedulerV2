@@ -1,0 +1,130 @@
+﻿<h4>Day Configuration</h4>
+
+<div>
+
+    <input type="radio"
+           name="DayMode"
+           checked="@IsEveryMode"
+           @onchange="SetEveryMode" />
+
+    <label>Every Day</label>
+
+</div>
+
+<div style="margin-top:10px;">
+
+    <input type="radio"
+           name="DayMode"
+           checked="@IsIntervalMode"
+           @onchange="SetIntervalMode" />
+
+    <label>Every N Days</label>
+
+    <input type="number"
+           min="1"
+           value="@Interval"
+           @oninput="IntervalChanged" />
+
+</div>
+
+<div style="margin-top:10px;">
+
+    <input type="radio"
+           name="DayMode"
+           checked="@IsMonthDaysMode"
+           @onchange="SetMonthDaysMode" />
+
+    <label>Specific Days Of Month</label>
+
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+
+    @for (int day = 1; day <= 31; day++)
+    {
+        int currentDay = day;
+
+        <button type="button"
+                @onclick="() => ToggleDayOfMonth(currentDay)">
+            @currentDay
+        </button>
+    }
+
+</div>
+
+<div style="margin-top:15px;">
+
+    <input type="radio"
+           name="DayMode"
+           checked="@IsWeekDaysMode"
+           @onchange="SetWeekDaysMode" />
+
+    <label>Specific Days Of Week</label>
+
+</div>
+
+<div style="display:flex;gap:10px;margin-top:10px;">
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("SUN")'>
+        SUN
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("MON")'>
+        MON
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("TUE")'>
+        TUE
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("WED")'>
+        WED
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("THU")'>
+        THU
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("FRI")'>
+        FRI
+    </button>
+
+    <button type="button"
+            @onclick='() => ToggleWeekDay("SAT")'>
+        SAT
+    </button>
+
+</div>
+
+<div style="margin-top:20px;">
+
+    <strong>Day Expression:</strong>
+
+    <div>
+        @DayExpression
+    </div>
+
+</div>
+
+<style>
+    .day-button {
+        width: 45px;
+        height: 35px;
+        border: 1px solid #ccc;
+        background: white;
+    }
+
+    .day-button-selected {
+        width: 45px;
+        height: 35px;
+        border: 1px solid #0d6efd;
+        background: #0d6efd;
+        color: white;
+    }
+</style>

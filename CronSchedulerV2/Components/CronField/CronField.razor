@@ -1,0 +1,102 @@
+﻿<div class="border p-3 mb-3">
+
+    <h5>@Title</h5>
+
+    <div>
+        <input type="radio"
+               id="@($"{Title}_Every")"
+               name="@Title"
+               checked="@FieldState.IsEvery"
+               @onchange="SetEveryMode" />
+        <label for="@($"{Title}_Every")">Every</label>
+    </div>
+
+    <div>
+        <input type="radio"
+               id="@($"{Title}_Interval")"
+               name="@Title"
+               checked="@FieldState.IsInterval"
+               @onchange="SetIntervalMode" />
+        <label for="@($"{Title}_Interval")">Interval</label>
+    </div>
+
+    <div>
+        <input type="radio"
+               id="@($"{Title}_Specific")"
+               name="@Title"
+               checked="@FieldState.IsSpecific"
+               @onchange="SetSpecificMode" />
+        <label for="@($"{Title}_Specific")">Specific</label>
+    </div>
+
+    <div>
+        <input type="radio"
+               id="@($"{Title}_Range")"
+               name="@Title"
+               checked="@FieldState.IsRange"
+               @onchange="SetRangeMode" />
+        <label for="@($"{Title}_Range")">Range</label>
+    </div>
+
+    @if (FieldState.IsInterval)
+    {
+        <div class="mt-2">
+
+            <label>Interval</label>
+
+            <input type="number"
+                   min="1"
+                   value="@FieldState.Interval"
+                   @oninput="IntervalChanged" />
+
+        </div>
+    }
+
+    @if (FieldState.IsRange)
+    {
+        <div class="mt-2">
+
+            <label>Start</label>
+
+            <input type="number"
+                   min="@MinimumValue"
+                   max="@MaximumValue"
+                   value="@FieldState.StartValue"
+                   @oninput="StartChanged" />
+
+            <label>End</label>
+
+            <input type="number"
+                   min="@MinimumValue"
+                   max="@MaximumValue"
+                   value="@FieldState.EndValue"
+                   @oninput="EndChanged" />
+
+        </div>
+    }
+
+    @if (FieldState.IsSpecific)
+    {
+        <div class="mt-3">
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+
+                @foreach (var item in FieldState.AvailableValues)
+                {
+                    <div style="width:70px;">
+
+                        <input type="checkbox"
+                               checked="@item.IsSelected"
+                               @onchange="args => ValueSelectionChanged(item, args)" />
+
+                        <label>@item.Value.ToString("00")</label>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+</div>

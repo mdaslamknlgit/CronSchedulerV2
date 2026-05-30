@@ -1,0 +1,172 @@
+﻿@using CronSchedulerV2
+@using CronSchedulerV2.Components
+@using CronSchedulerV2.Components.AdvancedScheduler
+@using CronSchedulerV2.Components.CronField
+@using CronSchedulerV2.Components.DayScheduler
+@using CronSchedulerV2.Components.MonthScheduler
+@using CronSchedulerV2.Components.YearScheduler
+@using CronSchedulerV2.Models
+
+<h3>Cron Scheduler</h3>
+
+<div class="scheduler-tabs">
+
+    <button class="@(SelectedTab == CronTab.Seconds ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Seconds)">
+        Seconds
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Minutes ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Minutes)">
+        Minutes
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Hours ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Hours)">
+        Hours
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Day ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Day)">
+        Day
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Month ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Month)">
+        Month
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Year ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Year)">
+        Year
+    </button>
+
+    <button class="@(SelectedTab == CronTab.Advanced ? "active-tab" : "tab-button")"
+            @onclick="() => SelectTab(CronTab.Advanced)">
+        Advanced
+    </button>
+
+</div>
+
+<div class="tab-content">
+
+    @if (SelectedTab == CronTab.Seconds)
+    {
+        <CronField Title="Seconds"
+                   FieldState="CronBuilderState.Seconds"
+                   MinimumValue="0"
+                   MaximumValue="59"
+                   FieldType="CronFieldType.Minutes"
+                   OnFieldChanged="RefreshScheduler" />
+    }
+
+    @if (SelectedTab == CronTab.Minutes)
+    {
+        <CronField Title="Minutes"
+                   FieldState="CronBuilderState.Minutes"
+                   MinimumValue="0"
+                   MaximumValue="59"
+                   FieldType="CronFieldType.Minutes"
+                   OnFieldChanged="RefreshScheduler" />
+    }
+
+    @if (SelectedTab == CronTab.Hours)
+    {
+        <CronField Title="Hours"
+                   FieldState="CronBuilderState.Hours"
+                   MinimumValue="0"
+                   MaximumValue="23"
+                   FieldType="CronFieldType.Hours"
+                   OnFieldChanged="RefreshScheduler" />
+    }
+
+    @if (SelectedTab == CronTab.Day)
+    {
+        <DayScheduler OnDayExpressionChanged="UpdateDayExpression" />
+
+    }
+
+    @if (SelectedTab == CronTab.Month)
+    {
+        <CronField Title="Months"
+                   FieldState="CronBuilderState.Months"
+                   MinimumValue="1"
+                   MaximumValue="12"
+                   FieldType="CronFieldType.Months"
+                   OnFieldChanged="RefreshScheduler" />
+    }
+
+    @if (SelectedTab == CronTab.Year)
+    {
+        <CronField Title="Years"
+                   FieldState="CronBuilderState.Years"
+                   MinimumValue="@DateTime.Now.Year"
+                   MaximumValue="@(DateTime.Now.Year + 20)"
+                   FieldType="CronFieldType.Years"
+                   OnFieldChanged="RefreshScheduler" />
+    }
+
+    @if (SelectedTab == CronTab.Advanced)
+    {
+        <AdvancedScheduler CronExpression="@AdvancedCronExpression"
+                           CronExpressionChanged="AdvancedCronChanged" />
+    }
+
+</div>
+
+<hr />
+
+<div class="cron-output">
+
+    <strong>Cron Expression</strong>
+
+    <div class="cron-value">
+        @GeneratedCronExpression
+    </div>
+
+</div>
+
+<style>
+
+    .scheduler-tabs {
+        margin-bottom: 15px;
+    }
+
+    .tab-button {
+        padding: 8px 16px;
+        border: 1px solid #ccc;
+        background-color: white;
+        cursor: pointer;
+        margin-right: 5px;
+    }
+
+    .active-tab {
+        padding: 8px 16px;
+        border: 1px solid #0d6efd;
+        background-color: #0d6efd;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin-right: 5px;
+    }
+
+    .tab-content {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    .cron-output {
+        margin-top: 20px;
+    }
+
+    .cron-value {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f5f5f5;
+        border: 1px solid #ddd;
+        font-family: Consolas, monospace;
+        font-size: 16px;
+    }
+
+</style>
