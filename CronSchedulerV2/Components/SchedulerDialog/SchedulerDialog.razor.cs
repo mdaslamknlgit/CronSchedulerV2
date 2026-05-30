@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using CronSchedulerV2.Services;
+using Microsoft.AspNetCore.Components;
 
 namespace CronSchedulerV2.Components.SchedulerDialog;
 
 public partial class SchedulerDialog : ComponentBase
 {
+
+
     [Parameter]
     public bool IsVisible { get; set; }
 
@@ -16,6 +19,20 @@ public partial class SchedulerDialog : ComponentBase
     [Parameter]
     public EventCallback<string> OnSave { get; set; }
 
+    
+
+    protected string CurrentCronExpression { get; set; } = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        CurrentCronExpression = CronExpression;
+    }
+
+    protected void OnCronChanged(string cronExpression)
+    {
+        CurrentCronExpression = cronExpression;
+    }
+
     protected async Task Cancel()
     {
         await IsVisibleChanged.InvokeAsync(false);
@@ -23,7 +40,8 @@ public partial class SchedulerDialog : ComponentBase
 
     protected async Task Save()
     {
-        await OnSave.InvokeAsync(CronExpression);
+        await OnSave.InvokeAsync(CurrentCronExpression);
+
         await IsVisibleChanged.InvokeAsync(false);
     }
 }

@@ -118,10 +118,24 @@
 
 <div class="cron-output">
 
-    <strong>Cron Expression</strong>
+    <div class="cron-column">
 
-    <div class="cron-value">
-        @GeneratedCronExpression
+        <strong>Human Readable</strong>
+
+        <div class="cron-value">
+            @HumanReadableExpression
+        </div>
+
+    </div>
+
+    <div class="cron-column">
+
+        <strong>Cron Expression</strong>
+
+        <div class="cron-value">
+            @GeneratedCronExpression
+        </div>
+
     </div>
 
 </div>
@@ -158,6 +172,12 @@
 
     .cron-output {
         margin-top: 20px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .cron-column {
+        flex: 1;
     }
 
     .cron-value {
@@ -166,7 +186,7 @@
         background-color: #f5f5f5;
         border: 1px solid #ddd;
         font-family: Consolas, monospace;
-        font-size: 16px;
+        min-height: 60px;
     }
 
 </style>

@@ -47,6 +47,7 @@ namespace CronSchedulerV2.Components.Pages
             }
 
             IsSchedulerVisible = false;
+            StateHasChanged();
 
             return Task.CompletedTask;
         }

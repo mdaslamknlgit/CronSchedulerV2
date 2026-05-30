@@ -12,12 +12,20 @@ public partial class Scheduler : ComponentBase
     [Inject]
     protected ICronExpressionParser CronExpressionParser { get; set; } = default!;
 
+    [Inject]
+    protected ICronAnalyzer CronAnalyzer { get; set; } = default!;
+
     [Parameter]
     public string CronExpression { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> CronExpressionChanged { get; set; }
 
     protected CronBuilderState CronBuilderState { get; set; } = new();
 
     protected CronTab SelectedTab { get; set; } = CronTab.Seconds;
+
+    protected string HumanReadableExpression =>  CronAnalyzer.Analyze(GeneratedCronExpression).Message;
 
     protected override void OnParametersSet()
     {
@@ -66,8 +74,10 @@ public partial class Scheduler : ComponentBase
         SelectedTab = tab;
     }
 
-    protected void RefreshScheduler()
+    protected async Task RefreshScheduler()
     {
+        await CronExpressionChanged.InvokeAsync(GeneratedCronExpression);
+
         StateHasChanged();
     }
 
